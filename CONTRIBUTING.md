@@ -131,7 +131,7 @@ Be kind and specific. Suggest, don't demand. Review within **24–48 hours** so 
 
 ## 8. Communication
 
-- **Channel:** TBD (e.g. Discord server)
+- **Channel:** FT_TRANSCENDENCE (Discord)
 - **Weekly sync:** TBD (day/time). Each member covers what they did, what's next, and what's blocking them.
 - Say early when you're stuck or won't finish something in time; the PM can rebalance work.
 - Important decisions (stack, modules, schema) are written down in `docs/` so everyone can find them later.
