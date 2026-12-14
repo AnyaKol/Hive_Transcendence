@@ -10,13 +10,19 @@
 
 **Project name:** TBD
 
-**Goal:** TBD
+**Goal:** a shared household planner that helps people living together (flatmates, families, couples) organise their home in one place.
 
-**Overview:** TBD
+**Overview:** users create or join a household and share its chores, shopping lists, expenses and calendar. Changes made by one member are shown to the other members in real time.
 
 ### Key features
 
-- TBD
+<!-- Planned features; the final list depends on the chosen modules. -->
+
+- Households with members (create, invite, join)
+- Chores, including recurring ones, assigned to members
+- Shared shopping lists
+- Shared expenses split between members
+- Household calendar
 
 ## Instructions
 
@@ -24,9 +30,9 @@
 
 <!-- All needed software, tools and versions. -->
 
-- Docker `>= TBD` and Docker Compose `>= TBD`
-- Make
-- TBD
+- Docker (tested with 29.9) with the Docker Compose v2 plugin (`docker compose`, tested with v5.7)
+- GNU Make
+- Google Chrome (latest stable)
 
 ### Configuration
 
@@ -34,19 +40,22 @@
 
 1. Copy the example environment file:
    ```bash
-   cp .env.example .env
+   cp docker/.env.example docker/.env
    ```
-2. Fill in the values: TBD
+2. Set a strong `POSTGRES_PASSWORD`. The other values work as they are for local use.
 
 ### Running the project
 
 <!-- Step-by-step. The whole project must start with a single command. -->
 
 ```bash
-TBD   # e.g. make up / docker compose up --build
+make          # build and start everything (same as `make up`)
+make down     # stop; database data is kept
+make fclean   # stop and delete images AND all data
 ```
 
-Then open `https://localhost:TBD` in the latest stable Google Chrome.
+Then open `https://localhost` in the latest stable Google Chrome.
+The browser shows a warning because the TLS certificate is self-signed; accept it to continue.
 
 ## Resources
 
@@ -58,7 +67,7 @@ Then open `https://localhost:TBD` in the latest stable Google Chrome.
 
 <!-- Which AI tools were used, for which tasks and which parts of the project. -->
 
-- TBD
+- Claude (Claude Code) was used to explain Docker/Nginx/Prisma concepts, review the Docker setup and draft configuration files; all code was reviewed and understood by the team.
 
 ## Team Information
 
@@ -89,11 +98,11 @@ Then open `https://localhost:TBD` in the latest stable Google Chrome.
 
 | Layer | Technology | Why |
 |---|---|---|
-| Frontend | TBD | TBD |
-| Backend | TBD | TBD |
-| Database | TBD | TBD |
-| Real-time | TBD | TBD |
-| Infrastructure | TBD | TBD |
+| Frontend | React + Vite + TypeScript + Tailwind CSS | Large ecosystem; Tailwind covers the subject's styling requirement |
+| Backend | NestJS (TypeScript) | Clear module/controller/service structure, so the work splits well across the team; same language as frontend |
+| Database | PostgreSQL + Prisma | Relational data (households, members, expenses); Prisma gives typed queries and migrations |
+| Real-time | Socket.IO | Live updates of chores and lists between household members |
+| Infrastructure | Docker Compose + Nginx | One-command start; Nginx handles HTTPS and is the only public entrypoint |
 
 ### Other significant libraries
 
