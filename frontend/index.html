@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Shared household planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- create a container for the houshold tasks -->
+    <div id="task-container">
+      <!-- header -->
+      <div id="header">
+        <h1>Shared Houshold</h1>
+      </div>
+
+      <!-- input box -->
+      <div id="task-form">
+        <input
+          type="text"
+          class="input-item"
+          name="input_box"
+          id="input-box"
+          placeholder="Add Task"
+        />
+
+        <!-- add button -->
+        <button id="input-button" onclick="addTask()">Add</button>
+      </div>
+
+      <!-- task list -->
+      <h2>Task List</h2>
+      <ul id="list-container"></ul>
+
+      <hr />
+
+      <!-- task list counter -->
+     <div class="counter-container">
+         <div id="task-counters">
+          Completed: <span id="completed-counter">0</span> | Uncompleted:
+         <span id="uncompleted-counter">0</span>
+        </div>
+      </div>
+    </div>
+    <script type="text/typescript" src="script.ts"></script>
+  </body>
+</html>
