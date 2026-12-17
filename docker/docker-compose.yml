@@ -1,0 +1,58 @@
+# Transcendence - docker compose
+# Services: nginx (TLS entrypoint, only public port), backend (Gin), postgres.
+# Data persists in Docker named volumes (removed with `make fclean`). Config comes from docker/.env.
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: postgres
+    restart: always
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - transcendence
+
+  backend:
+    build:
+      context: ../backend
+    image: backend:transcendence
+    container_name: backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      GIN_MODE: release
+    networks:
+      - transcendence
+
+  nginx:
+    build:
+      context: ./nginx
+    image: nginx:transcendence
+    container_name: nginx
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      HTTPS_PORT: ${HTTPS_PORT}
+    ports:
+      - "${HTTPS_PORT}:${HTTPS_PORT}"
+    networks:
+      - transcendence
+
+volumes:
+  db_data:
+
+networks:
+  transcendence:
+    driver: bridge

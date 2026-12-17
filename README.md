@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by &lt;login1&gt;, &lt;login2&gt;, &lt;login3&gt;, &lt;login4&gt;[, &lt;login5&gt;].*
+*This project has been created as part of the 42 curriculum by akolupae, gperedny, jtarvain, yuwu.*
 
 # Hive_Transcendence
 
@@ -8,15 +8,21 @@
 
 <!-- Clear project name, its goal and a brief overview. -->
 
-**Project name:** TBD
+**Project name:** Shared Household Planner
 
-**Goal:** TBD
+**Goal:** a shared household planner that helps people living together (flatmates, families, couples) organise their home in one place.
 
-**Overview:** TBD
+**Overview:** users create or join a household and share its chores, shopping lists, expenses and calendar. Changes made by one member are shown to the other members in real time.
 
 ### Key features
 
-- TBD
+<!-- Planned features; the final list depends on the chosen modules. -->
+
+- Households with members (create, invite, join)
+- Chores, including recurring ones, assigned to members
+- Shared shopping lists
+- Shared expenses split between members
+- Household calendar
 
 ## Instructions
 
@@ -24,9 +30,9 @@
 
 <!-- All needed software, tools and versions. -->
 
-- Docker `>= TBD` and Docker Compose `>= TBD`
-- Make
-- TBD
+- Docker (tested with 29.9) with the Docker Compose v2 plugin (`docker compose`, tested with v5.7)
+- GNU Make
+- Google Chrome (latest stable)
 
 ### Configuration
 
@@ -34,31 +40,35 @@
 
 1. Copy the example environment file:
    ```bash
-   cp .env.example .env
+   cp docker/.env.example docker/.env
    ```
-2. Fill in the values: TBD
+2. Set a strong `POSTGRES_PASSWORD`. The other values work as they are for local use.
 
 ### Running the project
 
 <!-- Step-by-step. The whole project must start with a single command. -->
 
 ```bash
-TBD   # e.g. make up / docker compose up --build
+make          # build and start everything (same as `make up`)
+make down     # stop; database data is kept
+make fclean   # stop and delete images AND all data
 ```
 
-Then open `https://localhost:TBD` in the latest stable Google Chrome.
+Then open `https://localhost` in the latest stable Google Chrome.
+The browser shows a warning because the TLS certificate is self-signed; accept it to continue.
 
 ## Resources
 
 <!-- Classic references: documentation, articles, tutorials. -->
 
-- TBD
+- GORM Connecting to a Database (https://gorm.io/docs/connecting_to_the_database.html)
+- Go sql package documentation (https://pkg.go.dev/database/sql#DB.Ping)
 
 ### AI usage
 
 <!-- Which AI tools were used, for which tasks and which parts of the project. -->
 
-- TBD
+- Claude (Claude Code) was used to explain Docker, provide options for backend, database and frontend, review the Docker setup and draft configuration files; all code was reviewed and understood by the team.
 
 ## Team Information
 
@@ -67,11 +77,10 @@ Then open `https://localhost:TBD` in the latest stable Google Chrome.
 
 | Member | Role(s) | Responsibilities |
 |---|---|---|
-| &lt;login1&gt; | TBD | TBD |
-| &lt;login2&gt; | TBD | TBD |
-| &lt;login3&gt; | TBD | TBD |
-| &lt;login4&gt; | TBD | TBD |
-| &lt;login5&gt; | TBD | TBD |
+| akolupae | TBD | TBD |
+| gperedny | TBD | TBD |
+| jtarvain | TBD | TBD |
+| yuwu | TBD | TBD |
 
 ## Project Management
 
@@ -79,7 +88,7 @@ Then open `https://localhost:TBD` in the latest stable Google Chrome.
 
 - **Work organisation:** TBD
 - **Project management tools:** TBD (e.g. GitHub Issues / Projects, Trello)
-- **Communication channels:** TBD (e.g. Discord, Slack)
+- **Communication channels:** Discord channel
 - **Workflow:** branches, commits, pull requests and reviews are described in [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Subject compliance:** tracked in [docs/REQUIREMENTS_CHECKLIST.md](docs/REQUIREMENTS_CHECKLIST.md)
 
@@ -89,11 +98,11 @@ Then open `https://localhost:TBD` in the latest stable Google Chrome.
 
 | Layer | Technology | Why |
 |---|---|---|
-| Frontend | TBD | TBD |
-| Backend | TBD | TBD |
-| Database | TBD | TBD |
-| Real-time | TBD | TBD |
-| Infrastructure | TBD | TBD |
+| Frontend | React + Vite + TypeScript + Tailwind CSS | Large ecosystem; Tailwind covers the subject's styling requirement |
+| Backend | Gin (Go) | Simple, widely used Go framework with many examples; compiles to one small binary, so the Docker image stays small; useful in resume |
+| Database | PostgreSQL + GORM | Relational data (households, members, expenses); GORM maps tables to Go structs and handles relations and migrations |
+| Real-time | WebSockets (gorilla/websocket) | Live updates of chores and lists between household members |
+| Infrastructure | Docker Compose + Nginx | One-command start; Nginx handles HTTPS and is the only public entrypoint |
 
 ### Other significant libraries
 
@@ -140,27 +149,22 @@ TBD
 <!-- Detailed breakdown per member: features, modules, components implemented,
      challenges faced and how they were overcome. -->
 
-### &lt;login1&gt;
+### akolupae
 
 - **Contributions:** TBD
 - **Challenges:** TBD
 
-### &lt;login2&gt;
+### gperedny
 
 - **Contributions:** TBD
 - **Challenges:** TBD
 
-### &lt;login3&gt;
+### jtarvain
 
 - **Contributions:** TBD
 - **Challenges:** TBD
 
-### &lt;login4&gt;
-
-- **Contributions:** TBD
-- **Challenges:** TBD
-
-### &lt;login5&gt;
+### yuwu
 
 - **Contributions:** TBD
 - **Challenges:** TBD
