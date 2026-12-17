@@ -124,7 +124,7 @@ Be kind and specific. Suggest, don't demand. Review within **24–48 hours** so 
 
 ## 7. Task tracking
 
-- Every piece of work has an **issue** on the board (tool: TBD, e.g. GitHub Projects).
+- Every piece of work has an **issue** on the board (tool: GitHub Projects).
 - Assign yourself before starting, so two people don't do the same task.
 - Move the card as you go: **Backlog → To do → In progress → In review → Done**.
 - Reference the issue in your PR (`Closes #<number>`).
