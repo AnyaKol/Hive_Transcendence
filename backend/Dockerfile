@@ -1,24 +1,31 @@
-# NestJS backend (official Node.js image, LTS version, Alpine based)
-FROM node:24-alpine
+# Gin backend, built in two stages:
+#   1. "build": compile the Go code with the official Go image (large, has the compiler)
+#   2. final:   copy only the compiled binary into a small Alpine image
 
-# Prisma needs openssl, which Alpine does not include
-RUN apk add --no-cache openssl
+# ---------- Stage 1: build ---------- #
+FROM golang:1.27-alpine AS build
 
 # All following commands run inside /app
 WORKDIR /app
 
-# Copy only the dependency list first and install it.
-# Docker caches this step, so it only re-runs when package*.json change.
-COPY package*.json ./
-RUN npm ci
+# Copy only the dependency list first and download it.
+# Docker caches this step, so it only re-runs when go.mod/go.sum change.
+COPY go.mod go.sum ./
+RUN go mod download
 
-# Copy the source code, generate the Prisma client and compile TypeScript into dist/
+# Copy the source code and compile it into one static binary called "server"
+# (CGO_ENABLED=0: no C libraries needed, so it runs on any Linux image)
 COPY . .
-RUN npx prisma generate && npm run build
+RUN CGO_ENABLED=0 go build -o server .
 
-# Document which port the NestJS server listens on (just document!)
-EXPOSE 3000
+# ---------- Stage 2: run ---------- #
+FROM alpine:3.23
 
-# Apply pending database migrations, then start the server.
-# `exec` replaces the shell, so node runs as PID 1 and receives stop signals.
-CMD ["sh", "-c", "npx prisma migrate deploy && exec node dist/main"]
+# Copy only the binary from the build stage; the Go toolchain stays behind
+COPY --from=build /app/server /usr/local/bin/server
+
+# Document which port the Gin server listens on (just document!)
+EXPOSE 8080
+
+# Exec form: the server runs as PID 1 and receives stop signals
+CMD ["server"]

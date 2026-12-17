@@ -1,5 +1,5 @@
 # Transcendence - docker compose
-# Services: nginx (TLS entrypoint, only public port), backend (NestJS), postgres.
+# Services: nginx (TLS entrypoint, only public port), backend (Gin), postgres.
 # Data persists in Docker named volumes (removed with `make fclean`). Config comes from docker/.env.
 
 services:
@@ -30,6 +30,7 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      GIN_MODE: release
     networks:
       - transcendence
 

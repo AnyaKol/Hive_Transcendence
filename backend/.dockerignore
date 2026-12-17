@@ -1,11 +1,8 @@
 # Files Docker must NOT copy into the image with `COPY . .`
 
-# installed inside the image by `npm ci`; a copy from the host
-# would overwrite them
-node_modules
-
-# compiled inside the image by `npm run build`
-dist
+# binaries built locally with `go build`; the image builds its own
+backend
+server
 
 .env
 *.log
